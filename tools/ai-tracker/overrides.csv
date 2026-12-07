@@ -1,0 +1,22 @@
+document_number,decision,topics,note
+# One row per Federal Register document number. decision is include or exclude. topics is optional; separate several with semicolons. It replaces the automatic topics.
+2019-27649,include,National security & export controls,Controls exports of software that automates the analysis of geospatial imagery.
+2019-17542,include,Employment & civil rights;Financial services,Proposed disparate impact standard; discusses algorithmic models.
+2020-19887,include,Employment & civil rights;Financial services,Final disparate impact standard; discusses algorithmic models.
+2023-05836,include,Employment & civil rights;Financial services,Reinstates the discriminatory effects standard; discusses algorithmic models.
+2022-16217,include,Health care & life sciences;Employment & civil rights,Proposes rules on patient care decision support tools.
+2024-08711,include,Health care & life sciences;Employment & civil rights,Adopts rules on patient care decision support tools.
+2023-23055,include,National security & export controls,Export controls on advanced computing items.
+2024-28270,include,National security & export controls,Export controls on advanced computing and semiconductor items.
+2025-00711,include,National security & export controls,Due diligence measures for advanced computing items.
+2026-00789,include,National security & export controls,License review policy for advanced computing commodities.
+2024-13923,include,National security & export controls,Outbound investment rules that cover AI systems.
+2024-25422,include,National security & export controls,Outbound investment rules that cover AI systems.
+2026-21786,include,National security & export controls,Outbound investment rules that cover AI systems.
+2024-03793,include,Consumer protection & fraud,Supplemental proposal; discusses AI-enabled impersonation.
+2025-11110,include,Financial services,Withdraws SEC proposals issued in 2022 and 2023; the list includes the predictive data analytics proposal.
+2026-07084,exclude,,Cross-references the AI priority only.
+2025-18640,exclude,,Cross-references the AI priority only.
+2025-18639,exclude,,Cross-references the AI priority only.
+2025-17960,exclude,,Cross-references the AI priority only.
+2026-11353,exclude,,Mentions AI only as a policy motivation.

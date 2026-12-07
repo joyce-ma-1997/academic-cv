@@ -1,0 +1,100 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "ai-tracker/tracker.css" | relURL }}">
+<article class="aitr" id="ai-tracker" data-src="{{ "ai-tracker/ai_regulations.json" | relURL }}">
+  <header class="aitr-head">
+    <h1>{{ .Title }}</h1>
+    <div class="aitr-intro">{{ .Content }}</div>
+    <p class="aitr-meta" id="aitr-meta">Loading records.</p>
+  </header>
+
+  <section class="aitr-filters" aria-label="Filters">
+    <div class="aitr-field">
+      <label for="aitr-from">Years</label>
+      <div class="aitr-range">
+        <select id="aitr-from" aria-label="From year"></select>
+        <span>to</span>
+        <select id="aitr-to" aria-label="To year"></select>
+      </div>
+    </div>
+    <div class="aitr-field">
+      <label for="aitr-agency">Agency</label>
+      <select id="aitr-agency"></select>
+    </div>
+    <div class="aitr-field">
+      <label for="aitr-topic">Topic</label>
+      <select id="aitr-topic"></select>
+    </div>
+    <div class="aitr-field aitr-field-q">
+      <label for="aitr-q">Search</label>
+      <input id="aitr-q" type="search" placeholder="Title, summary, docket, RIN">
+    </div>
+    <fieldset class="aitr-field aitr-stages">
+      <legend>Stage</legend>
+      <div id="aitr-stages"></div>
+    </fieldset>
+    <div class="aitr-field aitr-field-end">
+      <label class="aitr-check"><input id="aitr-joint" type="checkbox"> Joint actions only</label>
+      <label class="aitr-check"><input id="aitr-body" type="checkbox"> Add rules that discuss AI only in the body text</label>
+      <button type="button" id="aitr-reset" class="aitr-btn">Reset filters</button>
+    </div>
+  </section>
+
+  <section class="aitr-section">
+    <h2>Actions by year and stage</h2>
+    <p class="aitr-sub">Each bar counts agency actions published that year. Markers below the axis show presidential documents on AI. Click a bar to focus on one year.</p>
+    <div class="aitr-legend" aria-hidden="true">
+      <span><i class="aitr-swatch s-early"></i>Early stage</span>
+      <span><i class="aitr-swatch s-proposed"></i>Proposed</span>
+      <span><i class="aitr-swatch s-final"></i>Final</span>
+      <span><i class="aitr-swatch s-guidance"></i>Guidance</span>
+      <span><i class="aitr-swatch s-withdrawn"></i>Withdrawn</span>
+      <span><i class="aitr-swatch aitr-swatch-ctx"></i>Presidential action</span>
+    </div>
+    <div id="aitr-years" class="aitr-chart"></div>
+  </section>
+
+  <section class="aitr-section">
+    <h2>Agencies over time</h2>
+    <p class="aitr-sub">Darker cells mark more actions. A joint action counts once for each issuing agency. Click an agency to filter.</p>
+    <div id="aitr-agencies"></div>
+  </section>
+
+  <section class="aitr-section">
+    <h2>Joint actions</h2>
+    <p class="aitr-sub" id="aitr-joint-summary"></p>
+    <div id="aitr-joint-list"></div>
+  </section>
+
+  <section class="aitr-section">
+    <div class="aitr-list-head">
+      <h2>Records <span id="aitr-count" class="aitr-count"></span></h2>
+      <button type="button" id="aitr-csv" class="aitr-btn">Download CSV</button>
+    </div>
+    <ol id="aitr-list" class="aitr-list"></ol>
+    <button type="button" id="aitr-more" class="aitr-btn aitr-more" hidden>Show more</button>
+  </section>
+
+  <section class="aitr-section aitr-method" id="method">
+    <h2>Method</h2>
+    <h3>Coverage</h3>
+    <ul id="aitr-criteria"></ul>
+    <h3>Coding</h3>
+    <ul>
+      <li>Stage follows the Federal Register document type and action line. Early stage covers advance notices of proposed rulemaking, requests for information, input, or comment, and notices of inquiry. Final covers final, interim final, and direct final rules. Guidance covers draft and final guidance, interpretive rules, and policy statements, which shape compliance without binding force.</li>
+      <li>The default view shows actions that name AI in the title or summary, plus a small set added after review, each with a note. Proposed and final rules that mention AI terms at least ten times in the full text but not in the title or summary are shown only when "Add rules that discuss AI only in the body text" is checked. Many of these are broad rules, such as Medicare payment rules, that address AI in specific provisions.</li>
+      <li>A joint action lists two or more issuing agencies. A parent department listed alongside its own sub-agency is not counted as a second agency.</li>
+      <li>Topics are assigned by keyword rules applied to the title and summary, with some agencies mapped to a default topic. An action can carry several topics.</li>
+      <li>Documents that share a Regulation Identifier Number (RIN) are linked as one rulemaking, so a proposal can be traced to its final rule.</li>
+    </ul>
+    <h3>Limitations</h3>
+    <ul>
+      <li>Screening relies on AI terms in the text. Rules that govern AI without using these terms may be missed, and some included rules treat AI as one issue among many.</li>
+      <li>Regulations.gov docket links appear only when the Federal Register reports one. The SEC and FCC run their own comment systems, so their actions link to the Federal Register only.</li>
+      <li>Topic codes are automated and should be checked before use in research.</li>
+    </ul>
+    <h3>Citation</h3>
+    <p>Ma, Joyce. {{ now.Year }}. U.S. Federal AI Regulation Tracker. <a href="{{ .Permalink }}">{{ .Permalink }}</a>. The full dataset is available as <a href="{{ "ai-tracker/ai_regulations.csv" | relURL }}">CSV</a> and <a href="{{ "ai-tracker/ai_regulations.json" | relURL }}">JSON</a>.</p>
+  </section>
+</article>
+<script src="{{ "ai-tracker/tracker.js" | relURL }}" defer></script>
+{{ end }}
